@@ -3,55 +3,51 @@
 
 export const site = {
   name: 'Metco Polypet',
-  legalName: 'Metco Polypet [Pvt. Ltd.]',
+  legalName: 'Metco Polypet Pvt. Ltd.',
   url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.metcopolypet.com').replace(/\/$/, ''),
   tagline: "PET preforms for India's bottlers.",
-  description:
-    'Manufacturer of PET preforms for beverage, edible oil, pharma and personal care packaging.',
+  description: 'Manufacturer of PET preforms for packaged drinking water.',
   locale: 'en_IN',
 
   phone: {
-    display: '+91 [00000 00000]',
-    tel: '+910000000000',
+    display: '+91 99797 67660',
+    tel: '+919979767660',
   },
   whatsapp: {
     label: 'Message us',
     // Derived from the phone number; override if WhatsApp uses a different number.
-    href: 'https://wa.me/910000000000',
+    href: 'https://wa.me/919979767660',
   },
   email: {
-    sales: 'sales@metcopolypet.com',
-    exports: 'exports@metcopolypet.com',
-    careers: 'careers@metcopolypet.com',
+    info: 'info@metcopolypet.com',
   },
 
   address: {
-    street: '[Plot no., Industrial area]',
-    city: '[City]',
-    region: '[State]',
-    postalCode: '[PIN]',
+    street: 'Shed No - 3, Shanti dham, Global Business Park',
+    city: 'Veraval, Shapar',
+    region: 'Gujarat',
+    postalCode: '360024',
     country: 'India',
     countryCode: 'IN',
     /** Short form used in the footer */
-    short: '[City, State], India',
+    short: 'Shapar, Gujarat, India',
     /** Second line on the contact page */
-    cityLine: '[City, State PIN], India',
+    cityLine: 'Veraval, Shapar, Gujarat 360024, India',
   },
   hours: {
     display: 'Mon – Sat, 9:30 – 18:30 IST',
     schema: 'Mo-Sa 09:30-18:30',
   },
-  // TODO: plant coordinates. Until then the map shows India at country zoom.
-  geo: null as null | { lat: number; lng: number },
+  // Plant pin — resolved from https://maps.app.goo.gl/3HiLWVqApd7DsFgY8 (METCO POLYPET PVT. LTD.)
+  geo: { lat: 22.1421693, lng: 70.7940756 },
+  /** Public Google Maps link used by the map card's "Get Directions". */
+  mapLink: 'https://maps.app.goo.gl/3HiLWVqApd7DsFgY8',
 
   gstin: '[00XXXXX0000X0X0]',
-  foundingYear: '[Year]',
+  foundingYear: '2026',
   copyrightYear: 2026,
 
-  socials: [
-    { label: 'LinkedIn', href: '' }, // TODO: LinkedIn company page URL
-    { label: 'IndiaMART', href: '' }, // TODO: IndiaMART storefront URL
-  ],
+  socials: [{ label: 'Instagram', href: 'https://www.instagram.com/metcopolypet' }],
 } as const;
 
 export const nav = [

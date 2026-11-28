@@ -7,7 +7,7 @@ import { rateLimit } from '@/lib/rate-limit';
 import { site } from '@/content/site';
 
 const TOO_MANY = 'Too many enquiries from this connection. Please try again in a few minutes.';
-const FAILED = `We couldn't send your enquiry. Please email ${site.email.sales} or call ${site.phone.display}.`;
+const FAILED = `We couldn't send your enquiry. Please email ${site.email.info} or call ${site.phone.display}.`;
 
 export async function submitEnquiry(_prev: EnquiryState, fd: FormData): Promise<EnquiryState> {
   // Honeypot: real users never see or fill this field. Pretend success to bots.
@@ -22,8 +22,8 @@ export async function submitEnquiry(_prev: EnquiryState, fd: FormData): Promise<
   if (!rateLimit(ip)) return { status: 'error', errors: { form: TOO_MANY }, values };
 
   const apiKey = process.env.RESEND_API_KEY;
-  const to = (process.env.ENQUIRY_TO || site.email.sales).split(',').map((s) => s.trim());
-  const from = process.env.ENQUIRY_FROM || `${site.name} <enquiries@metcopolypet.com>`;
+  const to = (process.env.ENQUIRY_TO || site.email.info).split(',').map((s) => s.trim());
+  const from = process.env.ENQUIRY_FROM || `${site.name} <${site.email.info}>`;
 
   const lines = [
     `Name:      ${data.name}`,
@@ -64,7 +64,7 @@ export async function submitEnquiry(_prev: EnquiryState, fd: FormData): Promise<
       to: data.email,
       replyTo: to[0],
       subject: `We received your enquiry — ${site.name}`,
-      text: `Thank you for your enquiry. Our sales team replies within one working day.\nTo attach drawings, reply to this email.\n\n${site.name}\n${site.phone.display} · ${site.email.sales}`,
+      text: `Thank you for your enquiry. Our sales team replies within one working day.\nTo attach drawings, reply to this email.\n\n${site.name}\n${site.phone.display} · ${site.email.info}`,
     });
     return { status: 'sent' };
   } catch (e) {

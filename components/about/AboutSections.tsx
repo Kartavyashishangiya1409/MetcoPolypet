@@ -1,9 +1,10 @@
-import { figures, milestones, infrastructure, certifications, team } from '@/content/about';
+import { milestones, infrastructure, certifications, team } from '@/content/about';
 import { site } from '@/content/site';
 import { SplitLines } from '@/components/motion/SplitLines';
 import { ClipReveal } from '@/components/motion/ClipReveal';
-import { fade } from '@/components/motion/attrs';
+import { fade, ink } from '@/components/motion/attrs';
 import { PreformImage } from '@/components/ui/PreformImage';
+import { Photo } from '@/components/ui/Photo';
 import t from '@/components/ui/tone.module.scss';
 import s from './About.module.scss';
 
@@ -48,10 +49,9 @@ export function WhoWeAre() {
         Who we are
       </span>
       <div className={s.briefBody}>
-        <p {...fade()} className={s.briefLead}>
+        <p {...fade()} {...ink} className={s.briefLead}>
           Metco Polypet has manufactured PET preforms in {site.address.city}, India since{' '}
-          {site.foundingYear}. We serve bottlers of water, soft drinks, juice, edible oil,
-          pharmaceuticals and personal care products.
+          {site.foundingYear}. We serve bottlers of water.
         </p>
         <p {...fade()} className={s.briefText}>
           Our work is narrow on purpose. We make preforms and the moulds behind them, and we spend
@@ -63,16 +63,27 @@ export function WhoWeAre() {
   );
 }
 
-export function Figures() {
+export function VisionMission() {
   return (
-    <section aria-label="Key figures" className={s.figures}>
-      <div className={s.figuresGrid}>
-        {figures.map((f) => (
-          <div key={f.k} {...fade()} className={s.figure}>
-            <span className={s.figureV}>{f.v}</span>
-            <span className={s.figureK}>{f.k}</span>
-          </div>
-        ))}
+    <section aria-label="Our Vision and Mission" className={s.vm}>
+      <div className={s.vmGrid}>
+        <div {...fade()} className={s.vmCard}>
+          <span className={s.vmEyebrow}>Our Vision</span>
+          <h2 className={s.vmHeading}>To be India&rsquo;s most trusted name in PET preforms.</h2>
+          <p className={s.vmText}>
+            To set new benchmarks in the PET packaging industry through manufacturing excellence,
+            innovation and an unwavering commitment to quality.
+          </p>
+        </div>
+        <div {...fade()} className={s.vmCard}>
+          <span className={s.vmEyebrow}>Our Mission</span>
+          <h2 className={s.vmHeading}>Precision in every preform, promise in every delivery.</h2>
+          <p className={s.vmText}>
+            To manufacture high-quality PET preforms and caps through precision-driven processes,
+            advanced technology and stringent quality standards, while consistently delivering
+            reliability, value and customer satisfaction.
+          </p>
+        </div>
       </div>
     </section>
   );
@@ -108,8 +119,8 @@ export function Infrastructure() {
         {infrastructure.map((x) => (
           <figure key={x.id} {...fade()} className={s.infraItem}>
             <div className={s.infraMedia}>
-              <PreformImage
-                id={`infra-${x.id}`}
+              <Photo
+                id={x.photo}
                 alt={x.t}
                 sizes="(min-width: 1440px) 320px, (min-width: 700px) 50vw, 100vw"
               />
@@ -157,13 +168,13 @@ export function Leadership() {
       <div className={s.teamGrid}>
         {team.map((m) => (
           <figure key={m.id} {...fade()} className={s.member}>
-            {/* Placeholder visual until leadership portraits are supplied (see TODO.md) */}
             <div className={s.portrait}>
-              <PreformImage id={`team-${m.id}`} alt="" sizes="(min-width: 1440px) 430px, 100vw" />
+              <Photo id={m.photo} alt="" sizes="(min-width: 1440px) 430px, 100vw" />
             </div>
             <figcaption className={s.memberCap}>
               <span className={s.memberN}>{m.n}</span>
               <span className={s.memberR}>{m.r}</span>
+              <span className={s.memberQ}>&ldquo;{m.q}&rdquo;</span>
             </figcaption>
           </figure>
         ))}

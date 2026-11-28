@@ -37,7 +37,7 @@ export function ContactHero() {
           <div>
             <dt>Email</dt>
             <dd>
-              <a href={`mailto:${site.email.sales}`}>{site.email.sales}</a>
+              <a href={`mailto:${site.email.info}`}>{site.email.info}</a>
             </dd>
           </div>
           <div>
@@ -73,7 +73,7 @@ export function ContactHero() {
 
 export function QuoteSection() {
   return (
-    <section aria-labelledby="form-h" className={s.quote}>
+    <section id="request-a-quote" aria-labelledby="form-h" className={s.quote}>
       <div className={s.quoteIntro}>
         <h2 id="form-h" className={s.h2}>
           Request a quote
@@ -82,20 +82,45 @@ export function QuoteSection() {
           Include the neck finish, gram weight and monthly volume. Our sales team replies within one
           working day.
         </p>
-        <ClipReveal className={s.map}>
-          <iframe
-            title="Metco Polypet plant location"
-            src={mapSrc}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            className={s.mapFrame}
-          />
-        </ClipReveal>
+        <PlantMap className={s.mapDesktop} />
       </div>
       <div>
         <EnquiryForm />
       </div>
+      <div className={s.mapMobile}>
+        <PlantMap />
+      </div>
     </section>
+  );
+}
+
+/** Plant map with a small place card over it (the iframe's own pin can't be styled). */
+function PlantMap({ className }: { className?: string }) {
+  return (
+    <div className={[s.mapWrap, className].filter(Boolean).join(' ')}>
+      <ClipReveal className={s.map}>
+        <iframe
+          title="Metco Polypet plant location"
+          src={mapSrc}
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          className={s.mapFrame}
+        />
+      </ClipReveal>
+      <a
+        href={site.mapLink}
+        target="_blank"
+        rel="noopener"
+        aria-label="Get directions to Metco Polypet, Shapar, Gujarat"
+        className={s.mapCard}
+      >
+        <span className={s.mapCardName}>{site.name}</span>
+        <span className={s.mapCardPlace}>Shapar, Gujarat</span>
+        <span className={s.mapCardLink}>
+          Get Directions <span aria-hidden="true">→</span>
+        </span>
+      </a>
+    </div>
   );
 }
 

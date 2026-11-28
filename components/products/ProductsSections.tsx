@@ -29,8 +29,7 @@ export function ProductsHero() {
           ]}
         />
         <p {...fade(true)} className={s.lede}>
-          Standard preforms from 20 mm to 63 mm neck finishes and 6 g to 85 g, in clear, tinted and
-          opaque colours. Custom designs on request.
+          Standard PCO 1881 preforms from 6.5 g to 16 g, in clear. Custom designs on request.
         </p>
       </div>
       <div className={s.bannerWrap}>
@@ -66,7 +65,7 @@ export function CustomPreform() {
             trials with you before production.
           </p>
           <span {...fade()} className={s.customCta}>
-            <ButtonLink href="/contact" variant="light">
+            <ButtonLink href="/contact#request-a-quote" variant="light">
               Discuss a design →
             </ButtonLink>
           </span>

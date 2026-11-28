@@ -1,7 +1,7 @@
 import {
   AboutHero,
   WhoWeAre,
-  Figures,
+  VisionMission,
   Milestones,
   Infrastructure,
   Quality,
@@ -28,7 +28,7 @@ export default function AboutPage() {
       />
       <AboutHero />
       <WhoWeAre />
-      <Figures />
+      <VisionMission />
       <Milestones />
       <Infrastructure />
       <Quality />

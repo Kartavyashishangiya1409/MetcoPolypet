@@ -1,25 +1,17 @@
 'use client';
 
-import {
-  Suspense,
-  useActionState,
-  useEffect,
-  useRef,
-  useState,
-  type FormEvent,
-  type RefObject,
-} from 'react';
+import { Suspense, useActionState, useEffect, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { submitEnquiry } from '@/app/contact/actions';
 import {
   readEnquiry,
   validateEnquiry,
-  productOptions,
   type EnquiryErrors,
   type EnquiryState,
 } from '@/lib/enquiry-schema';
 import { formFields } from '@/content/contact';
 import { getProduct } from '@/content/products';
+import { NeckSelect } from './NeckSelect';
 import s from './Contact.module.scss';
 
 const initial: EnquiryState = { status: 'idle' };
@@ -35,21 +27,26 @@ export function EnquiryForm() {
  * Applies ?product=<slug> to the select after hydration. Kept in its own Suspense boundary so the
  * form itself always renders in the same position (static HTML, and no-JS server action replies).
  */
-function Prefill({ target }: { target: RefObject<HTMLSelectElement | null> }) {
+function Prefill({ onFind }: { onFind: (name: string) => void }) {
   const slug = useSearchParams().get('product');
   const name = (slug && getProduct(slug)?.name) || '';
   useEffect(() => {
-    if (name && target.current && !target.current.value) target.current.value = name;
-  }, [name, target]);
+    if (name) onFind(name);
+  }, [name, onFind]);
   return null;
 }
 
 function Form({ onReset }: { onReset: () => void }) {
   const [state, action, pending] = useActionState(submitEnquiry, initial);
-  const selectRef = useRef<HTMLSelectElement>(null);
+  const [product, setProduct] = useState('');
   const [clientErrors, setClientErrors] = useState<EnquiryErrors | null>(null);
   const errors = clientErrors ?? state.errors ?? {};
   const v = state.values ?? {};
+
+  // Restore the chosen preform when the server sends the form back with errors.
+  useEffect(() => {
+    if (state.values?.product) setProduct(state.values.product);
+  }, [state.values?.product]);
 
   if (state.status === 'sent') {
     return (
@@ -102,25 +99,14 @@ function Form({ onReset }: { onReset: () => void }) {
       <label className={s.field}>
         <span className={s.label}>Preform / neck finish</span>
         <Suspense fallback={null}>
-          <Prefill target={selectRef} />
+          <Prefill onFind={setProduct} />
         </Suspense>
-        <select
-          ref={selectRef}
+        <NeckSelect
           name="product"
-          defaultValue={v.product ?? ''}
-          aria-invalid={!!errors.product}
-          className={s.input}
-        >
-          <option value="">Select</option>
-          {productOptions
-            .filter((o) => o !== 'Custom')
-            .map((o) => (
-              <option key={o} value={o}>
-                {o}
-              </option>
-            ))}
-          <option value="Custom">Custom design</option>
-        </select>
+          value={product}
+          onChange={setProduct}
+          invalid={!!errors.product}
+        />
       </label>
 
       <label className={s.field}>

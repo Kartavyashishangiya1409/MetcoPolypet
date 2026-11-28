@@ -32,7 +32,7 @@ which needs Node 22.18+ or 23.6+ (developed on Node 24).
 | `NEXT_PUBLIC_SITE_URL` | yes (prod) | Canonical origin, e.g. `https://www.metcopolypet.com`. Used for canonical URLs, sitemap, Open Graph and JSON-LD.                                          |
 | `RESEND_API_KEY`       | yes (prod) | [Resend](https://resend.com) API key for the enquiry form. Without it, dev logs enquiries to the console; prod shows an error with the sales email/phone. |
 | `ENQUIRY_TO`           | yes        | Inbox(es) for enquiries, comma-separated. Defaults to the sales email in `content/site.ts`.                                                               |
-| `ENQUIRY_FROM`         | yes        | Verified sender on your Resend domain, e.g. `Metco Polypet <enquiries@metcopolypet.com>`.                                                                 |
+| `ENQUIRY_FROM`         | yes        | Verified sender on your Resend domain, e.g. `Metco Polypet <info@metcopolypet.com>`.                                                                      |
 
 ## Editing content
 
@@ -71,21 +71,14 @@ npm run render:preforms -- --force  # re-render everything
 npm run render:preforms -- --only card-n48-85,manufacturing
 ```
 
-## Hero 3D model (`compress:glb`)
+## Photography (`convert:photos`)
 
-`components/home/HeroPreform.tsx` is a line-for-line port of the design's `preform-glb.js`
-(same glass shader, studio environment, camera fit, drag physics, float and shadow). The source
-model `assets/metco-pet-preform.glb` (1.6 MB) is compressed with **Meshopt** via `gltf-transform`
-to `public/models/metco-pet-preform.glb` (~275 KB, ~63 KB brotli). Meshopt was chosen over Draco
-because its ~10 KB decoder ships inside three.js (Draco needs a ~250 KB WASM decoder).
-
-The viewer is loaded with `next/dynamic({ ssr: false })` after the page is idle, in its own
-chunk. The server-rendered poster image is the LCP element and cross-fades to the canvas once the
-model has rendered. Rendering pauses off-screen and in hidden tabs; everything is disposed on
-unmount.
+Catalogue, infrastructure and leadership photographs live in `assets/` as PNG masters.
+`scripts/convert-photos.mjs` resizes each one to 480/960 px and writes AVIF + WebP pairs to
+`public/images/photos/`; `<Photo>` (components/ui/Photo.tsx) serves them with a `sizes` srcset.
 
 ```bash
-npm run compress:glb
+npm run convert:photos
 ```
 
 ## How motion works
@@ -138,15 +131,15 @@ their file names are not content-hashed, so re-rendered images reach visitors wi
 ## Project layout
 
 ```
-app/            routes (page.tsx per route, products/@modal intercepting route, contact/actions.ts,
+app/            routes (page.tsx per route, contact/actions.ts,
                 sitemap, robots, llms.txt, opengraph-image)
 components/     layout/ (header, footer, transitions, Lenis) · motion/ · home/ · about/ ·
                 products/ · contact/ · ui/
 content/        all copy and data (typed)
 lib/            seo, schema (JSON-LD), og, enquiry schema, rate limit, lenis
 styles/         tokens, mixins, motion keyframes, globals
-scripts/        render-preforms.mjs, compress-glb.mjs, render/ (browser-side renderer)
-assets/         source files (GLB, hero PNG, OG fonts) — not served
+scripts/        render-preforms.mjs, convert-photos.mjs, compress-glb.mjs, render/
+assets/         source files (GLB, hero PNG, photos, OG fonts) — not served
 ```
 
 The design-tool files (`support.js`, `image-slot.js`, `preform-3d.js`, `screenshots/`,

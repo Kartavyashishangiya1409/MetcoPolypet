@@ -14,7 +14,7 @@
 //                shown with object-fit:cover (plus a portrait variant where the aspect flips).
 
 import { products, lineup } from './products.ts';
-import { story, necks, industries } from './home.ts';
+import { story, industries } from './home.ts';
 
 export const BG = { light: '#E7E7E2', dark: '#1A1B1B', ink: '#0C0D0D' } as const;
 
@@ -71,11 +71,6 @@ const entries: [string, PreformImageSpec][] = [
     const { w, h } = macro(640);
     return [id, S('macro', s.pf, BG.light, w, h, { mobile: { w: 335, h: 292, maxWidth: 759 } })];
   }),
-  // Home — range rail
-  ...necks.map((k): [string, PreformImageSpec] => [
-    `rail-${k.id}`,
-    S('single', k.pf, BG.dark, 380, 420),
-  ]),
   // Home — industries thumbs
   ...industries.map((i): [string, PreformImageSpec] => [
     `industry-${i.id}`,
@@ -115,7 +110,7 @@ const entries: [string, PreformImageSpec][] = [
   ],
   [
     'infra-store',
-    S('trio', '46,112,amber;28,116,green;63,78,clear', BG.light, 320, 440, { pad: '1.25' }),
+    S('trio', '38,96,white;28,116,green;30,90,blue', BG.light, 320, 440, { pad: '1.25' }),
   ],
   ['team-1', S('tilt', '28,110,clear', BG.light, 430, 322)],
   ['team-2', S('tilt', '30,90,blue', BG.light, 430, 322)],
@@ -133,7 +128,7 @@ const entries: [string, PreformImageSpec][] = [
   // Contact
   [
     'contact-trio',
-    S('trio', '30,90,blue;28,116,clear;48,150,amber', BG.dark, 1328, 560, { pad: '1.2' }),
+    S('trio', '30,90,blue;28,116,clear;38,96,white', BG.dark, 1328, 560, { pad: '1.2' }),
   ],
 ];
 

@@ -27,7 +27,7 @@ export function ProductDetail({
   const pdf = specSheetHref(p);
   const specHref =
     pdf ??
-    `mailto:${site.email.sales}?subject=${encodeURIComponent(`Spec sheet request: ${p.name}`)}`;
+    `mailto:${site.email.info}?subject=${encodeURIComponent(`Spec sheet request: ${p.name}`)}`;
 
   return (
     <div className={s.panel}>
@@ -50,7 +50,7 @@ export function ProductDetail({
         {summary && <p className={s.summary}>{summary}</p>}
         <SpecTable rows={specRows(p)} caption={`${p.name} specifications`} />
         <div className={s.actions}>
-          <ButtonLink href={`/contact?product=${p.slug}`}>
+          <ButtonLink href={`/contact?product=${p.slug}#request-a-quote`}>
             Request quote for this preform →
           </ButtonLink>
           <a href={specHref} className={s.spec} {...(pdf ? { download: true } : {})}>

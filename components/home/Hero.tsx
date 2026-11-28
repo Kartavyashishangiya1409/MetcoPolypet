@@ -4,7 +4,6 @@ import { fade } from '@/components/motion/attrs';
 import { ButtonLink, TextLink } from '@/components/ui/Button';
 import { HERO_POSTER, heroPosterPath } from '@/content/preform-images';
 import t from '@/components/ui/tone.module.scss';
-import { HeroStage } from './HeroStage';
 import s from './Hero.module.scss';
 
 const SIZES = '(max-width: 520px) 470px, 620px';
@@ -42,20 +41,24 @@ export function Hero() {
             ]}
           />
           <p {...fade(true)} className={s.lede}>
-            Injection-moulded PET preforms for water, soft drinks, juice, edible oil, pharma and
-            personal care. Every neck finish, every gram weight, made to your closure spec.
+            Injection-moulded PET preforms for packaged drinking water. Every neck finish, every
+            gram weight, made to your closure spec.
           </p>
           <div {...fade(true)} className={s.ctas}>
             <ButtonLink href="/products">
               Explore preforms <span aria-hidden="true">→</span>
             </ButtonLink>
-            <TextLink href="/contact">Request a quote</TextLink>
+            <TextLink href="/contact#request-a-quote">Request a quote</TextLink>
           </div>
         </div>
 
         <div data-hero-obj="" className={s.obj}>
           <div data-hero-intro="" className={s.intro}>
-            <HeroStage label="Clear 28 mm PET preform by Metco Polypet, drag to rotate">
+            <div
+              className={s.stage}
+              role="img"
+              aria-label="Clear 28 mm PET preform by Metco Polypet"
+            >
               <picture>
                 <source type="image/avif" srcSet={srcSet('avif')} sizes={SIZES} />
                 <img
@@ -70,30 +73,9 @@ export function Hero() {
                   decoding="async"
                 />
               </picture>
-            </HeroStage>
+            </div>
           </div>
         </div>
-      </div>
-
-      <div className={s.specWrap}>
-        <dl {...fade(true)} className={s.specs}>
-          <div>
-            <dt>Neck finishes</dt>
-            <dd>20 – 63 mm</dd>
-          </div>
-          <div>
-            <dt>Gram weights</dt>
-            <dd>6 – 85 g</dd>
-          </div>
-          <div>
-            <dt>Material</dt>
-            <dd>Food-grade PET</dd>
-          </div>
-          <div className={s.scrollCue}>
-            <dt>Scroll</dt>
-            <dd aria-hidden="true">↓</dd>
-          </div>
-        </dl>
       </div>
     </section>
   );
