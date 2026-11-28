@@ -103,6 +103,19 @@
   display: block;
   filter: grayscale(1) contrast(1.05);
 }
+// On mobile/tablet: hide the map inside quoteIntro, show the one below the form
+.mapDesktop {
+  @media (max-width: 1023px) {
+    display: none;
+  }
+}
+.mapMobile {
+  grid-column: 1 / -1;
+  display: none;
+  @media (max-width: 1023px) {
+    display: block;
+  }
+}
 
 // Place card over the map pin. The iframe is third-party, so this is the only way to show the
 // name and a directions link alongside the marker.
