@@ -64,6 +64,3 @@ export function transitionLabel(pathname: string): string {
 
 export const absoluteUrl = (path = '/') => site.url + (path === '/' ? '' : path);
 
-export const mapSrc = site.geo
-  ? `https://maps.google.com/maps?q=${site.geo.lat},${site.geo.lng}&z=14&output=embed`
-  : 'https://maps.google.com/maps?q=India&z=5&output=embed';

@@ -2,7 +2,7 @@
 export const faqs = [
   {
     q: 'What PET preform sizes does Metco Polypet manufacture?',
-    a: 'We manufacture PCO 1881 PET preforms in weights from 6.5 g to 16 g.',
+    a: 'We manufacture 26 / 22 mm PET preforms in weights from 6.5 g to 16 g.',
   },
   // {
   //   q: 'What is the minimum order quantity?',

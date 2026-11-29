@@ -36,7 +36,7 @@ export const industries = [
     id: 'water',
     pf: '30,90,blue',
     name: 'Packaged drinking water',
-    necks: '29/25 · 30/25 · PCO 1881',
+    necks: '29/25 · 30/25 · 26 / 22 mm',
   },
 ];
 

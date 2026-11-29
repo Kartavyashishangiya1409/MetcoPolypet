@@ -1,9 +1,8 @@
-import Link from 'next/link';
 import type { Product } from '@/content/products';
 import { Photo } from '@/components/ui/Photo';
 import s from './Catalogue.module.scss';
 
-/** Catalogue card. The whole card links to the standalone product page. */
+/** Catalogue card. Informational only — the card is not a link. */
 export function ProductCard({ product: p }: { product: Product }) {
   return (
     <article className={s.card}>
@@ -15,12 +14,7 @@ export function ProductCard({ product: p }: { product: Product }) {
         />
       </div>
       <div className={s.row}>
-        <h3 className={s.name}>
-          <Link href={`/products/${p.slug}`} className={s.link}>
-            {p.name}
-          </Link>
-        </h3>
-        <span className={s.weight}>{p.w}</span>
+        <h3 className={s.name}>{p.name}</h3>
       </div>
     </article>
   );

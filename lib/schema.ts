@@ -1,6 +1,6 @@
 // JSON-LD builders (schema.org). Rendered with <JsonLd />. NAP comes from content/site.ts only.
 import { site, absoluteUrl } from '@/content/site';
-import { MATERIAL, PACKING, type Product } from '@/content/products';
+import type { Product } from '@/content/products';
 import { imagePath } from '@/content/preform-images';
 import manifest from '@/content/preform-manifest.json';
 
@@ -37,7 +37,7 @@ export function organization() {
     address: postalAddress(),
     ...(isPlaceholder(site.foundingYear) ? {} : { foundingDate: site.foundingYear }),
     ...(isPlaceholder(site.gstin) ? {} : { taxID: site.gstin }),
-    knowsAbout: ['PET preforms', 'Injection moulding', '28 mm PCO 1881 preforms'],
+    knowsAbout: ['PET preforms', 'Injection moulding', '26 / 22 mm preforms'],
     areaServed: { '@type': 'Country', name: 'India' },
     contactPoint: [
       {
@@ -104,45 +104,8 @@ export function productListing(products: Product[]) {
     itemListElement: products.map((p, i) => ({
       '@type': 'ListItem',
       position: i + 1,
-      url: absoluteUrl(`/products/${p.slug}`),
       name: `${p.name} PET preform`,
     })),
-  };
-}
-
-export function product(p: Product) {
-  const prop = (name: string, value: string, unitCode?: string) => ({
-    '@type': 'PropertyValue',
-    name,
-    value,
-    ...(unitCode ? { unitCode } : {}),
-  });
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    '@id': `${absoluteUrl(`/products/${p.slug}`)}#product`,
-    name: `${p.name} PET preform`,
-    description: `${p.neck} PET preform, ${p.w}, ${p.h} high, for ${p.vol} ${p.app.toLowerCase()} bottles. Available in ${p.colours.toLowerCase()}. ${MATERIAL}.`,
-    sku: p.slug,
-    category: 'PET preforms',
-    material: MATERIAL,
-    color: p.colours,
-    image: [imageUrl(`card-${p.id}`), imageUrl(`macro-${p.id}`)],
-    url: absoluteUrl(`/products/${p.slug}`),
-    brand: { '@type': 'Brand', name: site.name },
-    manufacturer: { '@id': ORG_ID },
-    weight: { '@type': 'QuantitativeValue', value: parseFloat(p.w), unitCode: 'GRM' },
-    height: { '@type': 'QuantitativeValue', value: parseFloat(p.h), unitCode: 'MMT' },
-    additionalProperty: [
-      prop('Neck finish', p.neck),
-      prop('Weight', p.w),
-      prop('Preform height', p.h),
-      prop('Bottle volume', p.vol),
-      prop('Colours', p.colours),
-      prop('Material', MATERIAL),
-      prop('Application', p.app),
-      prop('Packing', PACKING),
-    ],
   };
 }
 

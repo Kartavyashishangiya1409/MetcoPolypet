@@ -1,0 +1,53 @@
+@use 'tokens' as *;
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: $surface;
+}
+
+.pin {
+  background: none;
+  border: 0;
+  color: $ink;
+
+  svg {
+    display: block;
+    width: 38px;
+    height: 38px;
+    filter: drop-shadow(0 4px 8px rgba(18, 19, 18, 0.35));
+  }
+}
+
+// Permanent "Metco Polypet" caption below the pin.
+.canvas :global(.leaflet-tooltip.plant-pin-label) {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: $ink;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-shadow:
+    0 1px 2px rgba(255, 255, 255, 0.95),
+    0 0 6px rgba(255, 255, 255, 0.9);
+  white-space: nowrap;
+
+  &::before {
+    display: none;
+  }
+}
+
+.canvas :global(.leaflet-control-attribution) {
+  padding: 0 6px;
+  background: rgba(244, 244, 241, 0.72);
+  font-size: 9px;
+  color: rgba(18, 19, 18, 0.45);
+}
+
+.canvas :global(.leaflet-control-zoom) {
+  border: 0;
+  box-shadow: 0 4px 14px rgba(18, 19, 18, 0.12);
+}

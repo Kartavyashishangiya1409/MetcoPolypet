@@ -35,19 +35,14 @@
     flex-basis: 100%;
   }
   position: relative;
-  cursor: pointer;
   display: flex;
   flex-direction: column;
   gap: 18px;
-  transition: opacity 0.25s;
-  &:hover {
-    opacity: 0.92;
-  }
 }
 
 .media {
   position: relative;
-  height: clamp(320px, 30vw, 420px);
+  aspect-ratio: 9 / 16;
   border-radius: $r-lg;
   overflow: hidden;
   background: $surface;
@@ -55,7 +50,6 @@
 
 .row {
   display: flex;
-  justify-content: space-between;
   align-items: baseline;
   gap: 12px;
 }
@@ -67,28 +61,3 @@
   letter-spacing: -0.02em;
 }
 
-// Stretched link: the whole card is the click target.
-.link {
-  color: inherit;
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: $r-lg;
-  }
-  &:hover {
-    color: inherit;
-  }
-  &:focus-visible {
-    outline: none;
-    &::after {
-      outline: 2px solid $grey-mid;
-      outline-offset: 6px;
-    }
-  }
-}
-
-.weight {
-  @include mono(13px);
-  color: $grey;
-}

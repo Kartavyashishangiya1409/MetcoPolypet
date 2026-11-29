@@ -12,7 +12,7 @@ export function GET() {
   const a = site.address;
   const body = `# ${site.name}
 
-> ${site.name} is an Indian manufacturer of injection-moulded PET preforms. It supplies bottlers and brand owners with 28 mm PCO 1881 preforms from 9.5 g to 18 g, moulded from food-grade resin and checked against closure specifications before dispatch.
+> ${site.name} is an Indian manufacturer of injection-moulded PET preforms. It supplies bottlers and brand owners with 26 / 22 mm preforms from 9.5 g to 18 g, moulded from food-grade resin and checked against closure specifications before dispatch.
 
 ## Company
 
@@ -32,7 +32,7 @@ ${industries.map((i) => `- ${i.name} — neck finishes ${i.necks}`).join('\n')}
 
 | Preform | Neck finish | Weight | Height | Bottle volume | Application | Colours |
 |---|---|---|---|---|---|---|
-${products.map((p) => `| [${p.name}](${absoluteUrl(`/products/${p.slug}`)}) | ${p.neck} | ${p.w} | ${p.h} | ${p.vol} | ${p.app} | ${p.colours} |`).join('\n')}
+${products.map((p) => `| ${p.name} | ${p.neck} | ${p.w} | ${p.h} | ${p.vol} | ${p.app} | ${p.colours} |`).join('\n')}
 
 Dimensions are indicative; final specifications are confirmed on the quotation. Custom preforms are designed to the customer's bottle drawing or sample.
 

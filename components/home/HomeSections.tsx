@@ -14,7 +14,7 @@ export function InBrief() {
         </span>
         <p {...fade()} {...ink} className={s.briefText}>
           Metco Polypet is an Indian manufacturer of PET preforms. We supply bottlers and brand
-          owners with PCO 1881 preforms from 6.5 g to 16 g,{' '}
+          owners with 26 / 22 mm preforms from 6.5 g to 16 g,{' '}
           <span className={t.grey}>
             moulded from food-grade resin and checked against closure specifications before
             dispatch.

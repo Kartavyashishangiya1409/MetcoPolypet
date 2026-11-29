@@ -19,7 +19,7 @@ export const milestones = [
   {
     y: '2026',
     t: 'Today',
-    d: 'Supplying bottlers across India with PCO 1881 preforms.',
+    d: 'Supplying bottlers across India with 26 / 22 mm preforms.',
   },
 ];
 
@@ -61,22 +61,22 @@ export const team = [
   {
     id: '1',
     photo: 'leadership-1',
-    n: '[Name]',
-    r: 'Founder & Managing Director',
+    n: 'Dhiraj Tilala',
+    // r: 'Founder & Managing Director',
     q: 'Building a company that stands for precision and trust.',
   },
   {
     id: '2',
     photo: 'leadership-2',
-    n: '[Name]',
-    r: 'Director — Operations',
+    n: 'Prajay khunt',
+    // r: 'Director — Operations',
     q: 'Every preform that leaves our line carries our reputation.',
   },
   {
     id: '3',
     photo: 'leadership-3',
-    n: '[Name]',
-    r: 'Director — Sales',
+    n: 'Vasu Thumar',
+    // r: 'Director — Sales',
     q: 'Our clients grow when we deliver on every promise.',
   },
 ];

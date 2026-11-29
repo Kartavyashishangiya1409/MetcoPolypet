@@ -173,7 +173,6 @@ export function Leadership() {
             </div>
             <figcaption className={s.memberCap}>
               <span className={s.memberN}>{m.n}</span>
-              <span className={s.memberR}>{m.r}</span>
               <span className={s.memberQ}>&ldquo;{m.q}&rdquo;</span>
             </figcaption>
           </figure>

@@ -120,7 +120,18 @@ export function NeckSelect({ name, value, onChange, invalid }: Props) {
         </svg>
       </button>
       {open && (
-        <ul id={`${id}-list`} ref={listRef} role="listbox" className={s.options}>
+        <ul
+          id={`${id}-list`}
+          ref={listRef}
+          role="listbox"
+          className={s.options}
+          // Keep the click from reaching the wrapping <label>, whose default action would
+          // re-toggle the trigger and leave the list open.
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+          }}
+        >
           {OPTIONS.map((o, i) => (
             <li
               key={o.value}

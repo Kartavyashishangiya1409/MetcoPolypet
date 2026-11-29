@@ -11,8 +11,10 @@ type Props = {
 };
 
 const WIDTHS = [480, 960] as const;
+/** Bump when source photographs are replaced so browsers fetch the new files. */
+const VERSION = 2;
 const srcSet = (id: string, ext: 'avif' | 'webp') =>
-  WIDTHS.map((w) => `/images/photos/${id}-${w}.${ext} ${w}w`).join(', ');
+  WIDTHS.map((w) => `/images/photos/${id}-${w}.${ext}?v=${VERSION} ${w}w`).join(', ');
 
 /** Responsive photograph (AVIF with WebP fallback) that fills its positioned parent. */
 export function Photo({ id, alt, sizes = '100vw', priority, className }: Props) {
@@ -20,7 +22,7 @@ export function Photo({ id, alt, sizes = '100vw', priority, className }: Props) 
     <picture className={[s.picture, className].filter(Boolean).join(' ')}>
       <source type="image/avif" srcSet={srcSet(id, 'avif')} sizes={sizes} />
       <img
-        src={`/images/photos/${id}-960.webp`}
+        src={`/images/photos/${id}-960.webp?v=${VERSION}`}
         srcSet={srcSet(id, 'webp')}
         sizes={sizes}
         alt={alt}

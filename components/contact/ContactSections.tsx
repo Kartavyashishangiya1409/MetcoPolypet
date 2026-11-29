@@ -1,4 +1,4 @@
-import { site, mapSrc } from '@/content/site';
+import { site } from '@/content/site';
 import { departments } from '@/content/contact';
 import { SplitLines } from '@/components/motion/SplitLines';
 import { ClipReveal } from '@/components/motion/ClipReveal';
@@ -6,6 +6,7 @@ import { fade } from '@/components/motion/attrs';
 import { PreformImage } from '@/components/ui/PreformImage';
 import t from '@/components/ui/tone.module.scss';
 import { EnquiryForm } from './EnquiryForm';
+import { PlantMapCanvas } from './PlantMapCanvas';
 import s from './Contact.module.scss';
 
 export function ContactHero() {
@@ -54,8 +55,6 @@ export function ContactHero() {
               {site.address.street}
               <br />
               {site.address.cityLine}
-              <br />
-              <span className={s.hours}>{site.hours.display}</span>
             </dd>
           </div>
         </dl>
@@ -99,13 +98,7 @@ function PlantMap({ className }: { className?: string }) {
   return (
     <div className={[s.mapWrap, className].filter(Boolean).join(' ')}>
       <ClipReveal className={s.map}>
-        <iframe
-          title="Metco Polypet plant location"
-          src={mapSrc}
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          className={s.mapFrame}
-        />
+        <PlantMapCanvas />
       </ClipReveal>
       <a
         href={site.mapLink}
