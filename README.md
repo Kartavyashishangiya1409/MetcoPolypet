@@ -4,7 +4,7 @@ Production site for Metco Polypet, an Indian manufacturer of PET preforms. Built
 approved design in `Metco Polypet Website.dc.html`.
 
 **Stack:** Next.js 15 (App Router, RSC, static generation) · TypeScript · SCSS Modules · GSAP +
-ScrollTrigger · Lenis · Three.js (hero only) · Zod · Resend.
+ScrollTrigger · Lenis · Three.js (hero only) · Zod.
 
 ## Setup
 
@@ -27,12 +27,12 @@ which needs Node 22.18+ or 23.6+ (developed on Node 24).
 
 ## Environment variables
 
-| Variable               | Required   | Purpose                                                                                                                                                   |
-| ---------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL` | yes (prod) | Canonical origin, e.g. `https://www.metcopolypet.com`. Used for canonical URLs, sitemap, Open Graph and JSON-LD.                                          |
-| `RESEND_API_KEY`       | yes (prod) | [Resend](https://resend.com) API key for the enquiry form. Without it, dev logs enquiries to the console; prod shows an error with the sales email/phone. |
-| `ENQUIRY_TO`           | yes        | Inbox(es) for enquiries, comma-separated. Defaults to the sales email in `content/site.ts`.                                                               |
-| `ENQUIRY_FROM`         | yes        | Verified sender on your Resend domain, e.g. `Metco Polypet <info@metcopolypet.com>`.                                                                      |
+| Variable               | Required   | Purpose                                                                                                          |
+| ---------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL` | yes (prod) | Canonical origin, e.g. `https://www.metcopolypet.com`. Used for canonical URLs, sitemap, Open Graph and JSON-LD. |
+
+The enquiry form needs no environment variables or backend: it validates in the browser and
+opens WhatsApp with the message prefilled.
 
 ## Editing content
 
@@ -97,13 +97,11 @@ npm run convert:photos
 
 ## Enquiry form
 
-`app/contact/actions.ts` is a Server Action. The same Zod schema (`lib/enquiry-schema.ts`)
-validates on the client (instant inline errors) and the server. It has a honeypot field and an
-in-memory rate limit (5 per 10 minutes per IP). On serverless each instance has its own memory,
-so this only slows bursts; for a hard limit swap `lib/rate-limit.ts` for Upstash Redis /
-Vercel KV. Emails are plain text. The customer confirmation deliberately doesn't echo submitted
-text, so the form can't be used to relay content to third parties. The form works without
-JavaScript.
+The form is client-side only. The Zod schema in `lib/enquiry-schema.ts` validates the fields and
+shows inline errors. When everything is valid, `lib/whatsapp.ts` builds a prefilled message and
+the browser opens a `wa.me` chat with the company number. The visitor presses Send inside
+WhatsApp to deliver the enquiry. Nothing is emailed, and no server action or API is involved. If
+the browser blocks the popup, the form shows an "Open WhatsApp" link instead.
 
 ## SEO / AEO / GEO
 
@@ -120,23 +118,22 @@ JavaScript.
 ## Deploying on Vercel
 
 1. Import the repository in Vercel (framework preset: Next.js; defaults are fine).
-2. Add the environment variables above for Production (and Preview if wanted).
-3. Verify the sending domain in Resend.
-4. Deploy, then add the custom domain and submit `/sitemap.xml` in Google Search Console.
+2. Add the environment variable above for Production (and Preview if wanted).
+3. Deploy, then add the custom domain and submit `/sitemap.xml` in Google Search Console.
 
-Every page is statically generated; only the enquiry Server Action runs on demand.
+Every page is statically generated; the enquiry form runs entirely in the browser.
 `/images/*` and `/models/*` are cached for a week with stale-while-revalidate (`next.config.ts`);
 their file names are not content-hashed, so re-rendered images reach visitors within that window.
 
 ## Project layout
 
 ```
-app/            routes (page.tsx per route, contact/actions.ts,
+app/            routes (page.tsx per route,
                 sitemap, robots, llms.txt, opengraph-image)
 components/     layout/ (header, footer, transitions, Lenis) · motion/ · home/ · about/ ·
                 products/ · contact/ · ui/
 content/        all copy and data (typed)
-lib/            seo, schema (JSON-LD), og, enquiry schema, rate limit, lenis
+lib/            seo, schema (JSON-LD), og, enquiry schema, whatsapp, lenis
 styles/         tokens, mixins, motion keyframes, globals
 scripts/        render-preforms.mjs, convert-photos.mjs, compress-glb.mjs, render/
 assets/         source files (GLB, hero PNG, photos, OG fonts) — not served

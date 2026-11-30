@@ -39,6 +39,5 @@ phone) flows from `content/site.ts` into the header menu, footer, contact page, 
 
 ## Before launch
 
-- [ ] Set `NEXT_PUBLIC_SITE_URL`, `RESEND_API_KEY`, `ENQUIRY_TO`, `ENQUIRY_FROM` in Vercel
-- [ ] Verify the sending domain in Resend
+- [ ] Set `NEXT_PUBLIC_SITE_URL` in Vercel
 - [ ] Submit `https://www.metcopolypet.com/sitemap.xml` in Google Search Console

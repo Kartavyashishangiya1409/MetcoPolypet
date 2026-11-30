@@ -1,13 +1,14 @@
 'use client';
 
-import { Suspense, useActionState, useEffect, useState, type FormEvent } from 'react';
+import { Suspense, useEffect, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { submitEnquiry } from '@/app/contact/actions';
 import {
+  FIELDS,
   readEnquiry,
   validateEnquiry,
+  validateEnquiryField,
   type EnquiryErrors,
-  type EnquiryState,
+  type EnquiryField,
 } from '@/lib/enquiry-schema';
 import { formFields } from '@/content/contact';
 import { getProduct } from '@/content/products';
@@ -15,74 +16,81 @@ import { enquiryWhatsappHref } from '@/lib/whatsapp';
 import { NeckSelect } from './NeckSelect';
 import s from './Contact.module.scss';
 
-const initial: EnquiryState = { status: 'idle' };
+/** Result of trying to open WhatsApp after a valid submit. */
+type SendStatus = { kind: 'opened' } | { kind: 'blocked'; href: string } | null;
 
 /** Enquiry form. `?product=<slug>` (from a product's "Request quote") pre-selects the preform. */
 export function EnquiryForm() {
-  // Remounting resets the action state ("Send another enquiry").
-  const [round, setRound] = useState(0);
-  return <Form key={round} onReset={() => setRound(round + 1)} />;
-}
-
-/**
- * Applies ?product=<slug> to the select after hydration. Kept in its own Suspense boundary so the
- * form itself always renders in the same position (static HTML, and no-JS server action replies).
- */
-function Prefill({ onFind }: { onFind: (name: string) => void }) {
-  const slug = useSearchParams().get('product');
-  const name = (slug && getProduct(slug)?.name) || '';
-  useEffect(() => {
-    if (name) onFind(name);
-  }, [name, onFind]);
-  return null;
-}
-
-function Form({ onReset }: { onReset: () => void }) {
-  const [state, action, pending] = useActionState(submitEnquiry, initial);
   const [product, setProduct] = useState('');
   const [clientErrors, setClientErrors] = useState<EnquiryErrors | null>(null);
-  const errors = clientErrors ?? state.errors ?? {};
-  const v = state.values ?? {};
+  const [touched, setTouched] = useState<Partial<Record<EnquiryField, boolean>>>({});
+  const [status, setStatus] = useState<SendStatus>(null);
+  const errors = clientErrors ?? {};
 
-  // Restore the chosen preform when the server sends the form back with errors.
-  useEffect(() => {
-    if (state.values?.product) setProduct(state.values.product);
-  }, [state.values?.product]);
+  // Live per-field validation. An error appears once the field has content, already has an error,
+  // or the visitor leaves it; then it updates or disappears on every keystroke.
+  const checkField = (field: EnquiryField, value: string, force = false) => {
+    setClientErrors((prev) => {
+      if (!force && !touched[field] && value.trim() === '' && !prev?.[field]) return prev;
+      const message = validateEnquiryField(field, value);
+      const next = { ...(prev ?? {}) };
+      if (message) next[field] = message;
+      else delete next[field];
+      return next;
+    });
+  };
 
-  if (state.status === 'sent') {
-    return (
-      <div className={s.sent} role="status">
-        <span className={s.sentLabel}>Enquiry received</span>
-        <div className={s.sentBody}>
-          <p className={s.sentTitle}>Thank you. We&apos;ll reply within one working day.</p>
-          <p className={s.sentNote}>A copy has been sent to your email.</p>
-        </div>
-        <button type="button" className={s.again} onClick={onReset}>
-          Send another enquiry
-        </button>
-      </div>
-    );
-  }
+  const onBlurField = (field: EnquiryField, value: string) => {
+    setTouched((prev) => ({ ...prev, [field]: true }));
+    checkField(field, value, true);
+  };
 
-  // Instant client-side check with the same schema; the server re-validates.
+  // Client-side check with the shared Zod schema. When the data is valid the enquiry is handed to
+  // WhatsApp; nothing is emailed or posted to a server.
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
     const values = readEnquiry(new FormData(e.currentTarget));
-    const { errors: found } = validateEnquiry(values);
-    if (found) {
-      e.preventDefault();
-      setClientErrors(found);
-      const first = Object.keys(found)[0];
-      e.currentTarget.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+    const { data, errors: found } = validateEnquiry(values);
+
+    if (!data) {
+      const fieldErrors = found ?? {};
+      setClientErrors(fieldErrors);
+      setTouched(
+        Object.fromEntries(FIELDS.map((f) => [f, true])) as Partial<Record<EnquiryField, boolean>>,
+      );
+      setStatus(null);
+      const first = Object.keys(fieldErrors)[0];
+      if (first) {
+        e.currentTarget.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+      }
       return;
     }
+
     setClientErrors(null);
-    // Mirror the enquiry into a WhatsApp chat with sales. Opening it here, inside the submit
-    // gesture, avoids popup blockers; the server action still sends the email as before.
-    window.open(enquiryWhatsappHref(values), '_blank', 'noopener,noreferrer');
+    setTouched({});
+    const href = enquiryWhatsappHref(data);
+    // Opened inside the submit event, so browsers treat it as part of the visitor's action.
+    const win = window.open(href, '_blank');
+    if (win) {
+      // Keep the new tab from getting a handle on this page. We can't pass "noopener" to
+      // window.open because browsers then return null even when the tab did open.
+      try {
+        win.opener = null;
+      } catch {
+        /* cross-origin window — already isolated in modern browsers */
+      }
+      setStatus({ kind: 'opened' });
+    } else {
+      setStatus({ kind: 'blocked', href });
+    }
+
+    // Start the next enquiry from a clean form. The WhatsApp message already holds this data.
+    e.currentTarget.reset();
+    setProduct('');
   };
 
   return (
-    <form action={action} onSubmit={onSubmit} noValidate className={s.form} aria-busy={pending}>
+    <form onSubmit={onSubmit} noValidate className={s.form}>
       {formFields.map((f) => (
         <label key={f.name} className={s.field}>
           <span className={s.label}>{f.label}</span>
@@ -91,11 +99,12 @@ function Form({ onReset }: { onReset: () => void }) {
             type={f.type}
             autoComplete={f.ac}
             placeholder={f.ph}
-            defaultValue={v[f.name]}
             required
             aria-invalid={!!errors[f.name]}
             aria-describedby={`err-${f.name}`}
             className={`${s.input} ${errors[f.name] ? s.invalid : ''}`}
+            onChange={(e) => checkField(f.name, e.currentTarget.value)}
+            onBlur={(e) => onBlurField(f.name, e.currentTarget.value)}
           />
           <span id={`err-${f.name}`} className={s.err} aria-live="polite">
             {errors[f.name] ?? ''}
@@ -111,7 +120,10 @@ function Form({ onReset }: { onReset: () => void }) {
         <NeckSelect
           name="product"
           value={product}
-          onChange={setProduct}
+          onChange={(value) => {
+            setProduct(value);
+            checkField('product', value, true);
+          }}
           invalid={!!errors.product}
         />
       </label>
@@ -121,8 +133,9 @@ function Form({ onReset }: { onReset: () => void }) {
         <input
           name="qty"
           placeholder="e.g. 5,00,000 pcs"
-          defaultValue={v.qty}
           className={s.input}
+          onChange={(e) => checkField('qty', e.currentTarget.value)}
+          onBlur={(e) => onBlurField('qty', e.currentTarget.value)}
         />
       </label>
 
@@ -132,31 +145,52 @@ function Form({ onReset }: { onReset: () => void }) {
           name="message"
           rows={4}
           placeholder="Bottle volume, colour, delivery location, timelines"
-          defaultValue={v.message}
           className={s.textarea}
+          onChange={(e) => checkField('message', e.currentTarget.value)}
+          onBlur={(e) => onBlurField('message', e.currentTarget.value)}
         />
       </label>
 
-      {/* Honeypot — hidden from people and assistive tech, tempting to bots */}
-      <div className={s.hp} aria-hidden="true">
-        <label>
-          Website
-          <input name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
-        </label>
-      </div>
-
       <div className={`${s.full} ${s.submitRow}`}>
-        {errors.form ? (
-          <span className={s.formErr} role="alert">
-            {errors.form}
-          </span>
-        ) : (
-          <span className={s.hint}>Attach drawings by replying to our confirmation email.</span>
-        )}
-        <button type="submit" className={s.submit} disabled={pending}>
-          {pending ? 'Sending…' : 'Send enquiry →'}
+        <div className={s.sendStatus} aria-live="polite">
+          {status?.kind === 'blocked' ? (
+            <span className={`${s.hint} ${s.hintBlocked}`}>
+              Your browser blocked the WhatsApp window.{' '}
+              <a
+                href={status.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={s.hintLink}
+              >
+                Open WhatsApp
+              </a>{' '}
+              to send your enquiry.
+            </span>
+          ) : status?.kind === 'opened' ? (
+            <span className={s.hint}>
+              WhatsApp has opened with your enquiry. Please press Send to submit it.
+            </span>
+          ) : (
+            <span className={s.hint}>Your enquiry opens in WhatsApp, ready for you to send.</span>
+          )}
+        </div>
+        <button type="submit" className={s.submit}>
+          Send enquiry →
         </button>
       </div>
     </form>
   );
+}
+
+/**
+ * Applies ?product=<slug> to the select after hydration. Kept in its own Suspense boundary so the
+ * form itself always renders in the same position (static HTML).
+ */
+function Prefill({ onFind }: { onFind: (name: string) => void }) {
+  const slug = useSearchParams().get('product');
+  const name = (slug && getProduct(slug)?.name) || '';
+  useEffect(() => {
+    if (name) onFind(name);
+  }, [name, onFind]);
+  return null;
 }

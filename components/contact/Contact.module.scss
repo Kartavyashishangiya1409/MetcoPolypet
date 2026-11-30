@@ -304,13 +304,6 @@
 .tick {
   color: $muted;
 }
-.hp {
-  position: absolute;
-  left: -10000px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-}
 .submitRow {
   display: flex;
   flex-wrap: wrap;
@@ -319,15 +312,22 @@
   gap: 20px;
   margin-top: 8px;
 }
+.sendStatus {
+  flex: 1 1 240px;
+  min-width: 0;
+}
 .hint {
   font-size: 13px;
   color: $muted;
   max-width: 340px;
 }
-.formErr {
-  font-size: 14px;
+.hintBlocked {
   color: $error;
-  max-width: 380px;
+}
+.hintLink {
+  color: inherit;
+  font-weight: 500;
+  text-decoration: underline;
 }
 .submit {
   height: 56px;
@@ -343,55 +343,6 @@
   &:hover {
     background: $ink-hover;
   }
-  &:disabled {
-    cursor: progress;
-    opacity: 0.7;
-  }
-}
-
-// Success
-.sent {
-  min-height: 100%;
-  border-radius: $r-xl;
-  background: $dark;
-  color: $dark-ink;
-  padding: clamp(36px, 5vw, 64px);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 48px;
-}
-.sentLabel {
-  @include eyebrow($grey-mid);
-}
-.sentBody {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-.sentTitle {
-  margin: 0;
-  font-size: clamp(32px, 3.6vw, 52px);
-  line-height: 1.02;
-  letter-spacing: -0.04em;
-  font-weight: 500;
-}
-.sentNote {
-  margin: 0;
-  font-size: 16px;
-  color: $dark-text-2;
-}
-.again {
-  align-self: flex-start;
-  height: 48px;
-  padding: 0 24px;
-  border-radius: $r-pill;
-  border: 1px solid rgba(237, 237, 232, 0.3);
-  background: transparent;
-  color: $dark-ink;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
 }
 
 // Departments
