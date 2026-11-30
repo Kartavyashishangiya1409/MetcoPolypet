@@ -7,9 +7,9 @@ import { buildMetadata } from '@/lib/seo';
 import { breadcrumbs, faqPage, productListing, webPage } from '@/lib/schema';
 import s from '@/components/products/Products.module.scss';
 
-const title = 'PET Preforms, 26 / 22 mm & 9.5–18 g | Metco Polypet';
+const title = 'PET Preforms, 26/22 mm & 9.5–18 g | Metco Polypet';
 const description =
-  'PET preform catalogue: 26 / 22 mm preforms from 9.5 g to 18 g. Custom moulds on request.';
+  'PET preform catalogue: 26/22 mm preforms from 9.5 g to 18 g. Custom moulds on request.';
 
 export const metadata = buildMetadata({ title, description, path: '/products' });
 

@@ -12,7 +12,7 @@ export function GET() {
   const a = site.address;
   const body = `# ${site.name}
 
-> ${site.name} is an Indian manufacturer of injection-moulded PET preforms. It supplies bottlers and brand owners with 26 / 22 mm preforms from 9.5 g to 18 g, moulded from food-grade resin and checked against closure specifications before dispatch.
+> ${site.name} is an Indian manufacturer of injection-moulded PET preforms. It supplies bottlers and brand owners with 26/22 mm preforms from 9.5 g to 18 g, moulded from food-grade resin and checked against closure specifications before dispatch.
 
 ## Company
 

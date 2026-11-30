@@ -204,10 +204,11 @@
   color: $ink;
   outline: none;
   border-radius: 0;
-  // No border/outline on the fields; a soft background keeps keyboard focus visible.
+  // No fill on focus (clicking a field used to turn it grey); a thin underline keeps keyboard
+  // focus visible without changing the field's background.
   &:focus-visible {
     outline: none;
-    background: rgba(18, 19, 18, 0.04);
+    box-shadow: inset 0 -1px 0 $ink;
   }
   &::placeholder {
     color: #8a8c88;
@@ -254,7 +255,7 @@
   cursor: pointer;
   &:focus-visible {
     outline: none;
-    background: rgba(18, 19, 18, 0.04);
+    box-shadow: inset 0 -1px 0 $ink;
   }
 }
 .selectEmpty {

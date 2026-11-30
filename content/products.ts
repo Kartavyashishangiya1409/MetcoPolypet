@@ -25,8 +25,8 @@ const RAW: Omit<Product, 'pf'>[] = [
   {
     slug: 'PCO-1881-9-5g',
     id: 'pco1881-9-5',
-    name: '26 / 22 mm · 6.4 - 6.5 g',
-    neck: '26 / 22 mm',
+    name: '26/22 mm: 6.4 - 6.5 g',
+    neck: '26/22 mm',
     w: '9.5 g',
     h: '72 mm',
     app: 'Water',
@@ -38,8 +38,8 @@ const RAW: Omit<Product, 'pf'>[] = [
   {
     slug: '28mm-pco-1881-12-5g',
     id: 'pco1881-12-5',
-    name: '26 / 22 mm · 9.9 - 10 g',
-    neck: '26 / 22 mm',
+    name: '26/22 mm: 9.9 - 10 g',
+    neck: '26/22 mm',
     w: '12.5 g',
     h: '84 mm',
     app: 'Water',
@@ -51,8 +51,8 @@ const RAW: Omit<Product, 'pf'>[] = [
   {
     slug: '28mm-pco-1881-18g',
     id: 'pco1881-18',
-    name: '26 / 22 mm · 15.8 - 16 g',
-    neck: '26 / 22 mm',
+    name: '26/22 mm: 15.8 - 16 g',
+    neck: '26/22 mm',
     w: '18 g',
     h: '98 mm',
     app: 'Water',

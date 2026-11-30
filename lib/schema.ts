@@ -37,7 +37,7 @@ export function organization() {
     address: postalAddress(),
     ...(isPlaceholder(site.foundingYear) ? {} : { foundingDate: site.foundingYear }),
     ...(isPlaceholder(site.gstin) ? {} : { taxID: site.gstin }),
-    knowsAbout: ['PET preforms', 'Injection moulding', '26 / 22 mm preforms'],
+    knowsAbout: ['PET preforms', 'Injection moulding', '26/22 mm preforms'],
     areaServed: { '@type': 'Country', name: 'India' },
     contactPoint: [
       {

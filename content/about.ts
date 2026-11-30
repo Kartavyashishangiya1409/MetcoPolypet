@@ -19,7 +19,7 @@ export const milestones = [
   {
     y: '2026',
     t: 'Today',
-    d: 'Supplying bottlers across India with 26 / 22 mm preforms.',
+    d: 'Supplying bottlers across India with 26/22 mm preforms.',
   },
 ];
 

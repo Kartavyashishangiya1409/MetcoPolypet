@@ -29,7 +29,7 @@ export function ProductsHero() {
           ]}
         />
         <p {...fade(true)} className={s.lede}>
-          Standard 26 / 22 mm preforms from 6.5 g to 16 g, in clear. Custom designs on request.
+          Standard 26/22 mm preforms from 6.5 g to 16 g, in clear. Custom designs on request.
         </p>
       </div>
       <div className={s.bannerWrap}>

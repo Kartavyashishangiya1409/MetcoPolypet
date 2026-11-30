@@ -11,6 +11,7 @@ import {
 } from '@/lib/enquiry-schema';
 import { formFields } from '@/content/contact';
 import { getProduct } from '@/content/products';
+import { enquiryWhatsappHref } from '@/lib/whatsapp';
 import { NeckSelect } from './NeckSelect';
 import s from './Contact.module.scss';
 
@@ -65,13 +66,19 @@ function Form({ onReset }: { onReset: () => void }) {
 
   // Instant client-side check with the same schema; the server re-validates.
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
-    const { errors: found } = validateEnquiry(readEnquiry(new FormData(e.currentTarget)));
+    const values = readEnquiry(new FormData(e.currentTarget));
+    const { errors: found } = validateEnquiry(values);
     if (found) {
       e.preventDefault();
       setClientErrors(found);
       const first = Object.keys(found)[0];
       e.currentTarget.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
-    } else setClientErrors(null);
+      return;
+    }
+    setClientErrors(null);
+    // Mirror the enquiry into a WhatsApp chat with sales. Opening it here, inside the submit
+    // gesture, avoids popup blockers; the server action still sends the email as before.
+    window.open(enquiryWhatsappHref(values), '_blank', 'noopener,noreferrer');
   };
 
   return (

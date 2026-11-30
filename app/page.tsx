@@ -9,7 +9,7 @@ import { buildMetadata } from '@/lib/seo';
 export const metadata = buildMetadata({
   title: 'PET Preform Manufacturer | Metco Polypet',
   description:
-    'Metco Polypet manufactures 26 / 22 mm PET preforms from 9.5 g to 18 g for packaged drinking water.',
+    'Metco Polypet manufactures 26/22 mm PET preforms from 9.5 g to 18 g for packaged drinking water.',
   path: '/',
 });
 
