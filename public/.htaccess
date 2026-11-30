@@ -1,0 +1,19 @@
+# Hostinger Single hosting (Apache/LiteSpeed) configuration for the static export.
+
+# Next.js exports Open Graph images without a file extension; serve them as the PNGs they are.
+<IfModule mod_mime.c>
+  <FilesMatch "^opengraph-image$">
+    ForceType image/png
+  </FilesMatch>
+  AddType model/gltf-binary .glb
+</IfModule>
+
+# Next.js writes its custom 404 page to /404.html.
+ErrorDocument 404 /404.html
+
+# Image/model names are not content-hashed, so cache for a week and allow revalidation.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(avif|webp|png|jpe?g|glb)$">
+    Header set Cache-Control "public, max-age=604800, stale-while-revalidate=86400"
+  </FilesMatch>
+</IfModule>

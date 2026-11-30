@@ -9,6 +9,7 @@ const config = [
     ignores: [
       '.next/**',
       '.next-*/**',
+      'out/**',
       'node_modules/**',
       'public/**',
       'uploads/**',

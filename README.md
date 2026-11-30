@@ -3,7 +3,7 @@
 Production site for Metco Polypet, an Indian manufacturer of PET preforms. Built from the
 approved design in `Metco Polypet Website.dc.html`.
 
-**Stack:** Next.js 15 (App Router, RSC, static generation) · TypeScript · SCSS Modules · GSAP +
+**Stack:** Next.js 15 (App Router, static export) · TypeScript · SCSS Modules · GSAP +
 ScrollTrigger · Lenis · Three.js (hero only) · Zod.
 
 ## Setup
@@ -12,15 +12,18 @@ ScrollTrigger · Lenis · Three.js (hero only) · Zod.
 npm install
 cp .env.example .env.local   # fill in values (see below)
 npm run dev                  # http://localhost:3000
+npm run build                # static export → out/
 ```
 
 | Script                                                  | What it does                            |
 | ------------------------------------------------------- | --------------------------------------- |
 | `npm run dev`                                           | Dev server                              |
-| `npm run build` / `npm start`                           | Production build / serve it             |
+| `npm run build`                                         | Static export to `out/`                 |
 | `npm run lint` · `npm run typecheck` · `npm run format` | ESLint · `tsc --noEmit` · Prettier      |
 | `npm run render:preforms`                               | Regenerate the static 3D preform images |
 | `npm run compress:glb`                                  | Re-compress the hero GLB model          |
+
+`npm start` is not used for static export; preview the built site with `npx serve out`.
 
 Requires Node 18.18+ for Next.js. The render script imports TypeScript content files directly,
 which needs Node 22.18+ or 23.6+ (developed on Node 24).
@@ -115,15 +118,50 @@ the browser blocks the popup, the form shows an "Open WhatsApp" link instead.
 - All content is server-rendered HTML; FAQ answers are in the DOM while collapsed
   (`<details>`).
 
-## Deploying on Vercel
+## Deploying on Hostinger (Single hosting)
 
-1. Import the repository in Vercel (framework preset: Next.js; defaults are fine).
-2. Add the environment variable above for Production (and Preview if wanted).
-3. Deploy, then add the custom domain and submit `/sitemap.xml` in Google Search Console.
+The build is a plain static site. No Node.js process, database, Server Action or email service is
+needed at runtime.
 
-Every page is statically generated; the enquiry form runs entirely in the browser.
-`/images/*` and `/models/*` are cached for a week with stale-while-revalidate (`next.config.ts`);
-their file names are not content-hashed, so re-rendered images reach visitors within that window.
+1. Set the production origin in `.env.production` (or export it in the shell):
+
+   ```bash
+   NEXT_PUBLIC_SITE_URL=https://www.metcopolypet.com
+   ```
+
+   It is baked into canonical URLs, JSON-LD, Open Graph, `sitemap.xml`, `robots.txt` and
+   `llms.txt` at build time.
+
+2. Build the site:
+
+   ```bash
+   npm ci
+   npm run build
+   ```
+
+   Next.js writes the deployable files to `out/`.
+
+3. In Hostinger hPanel open **Files → File Manager** (or connect over FTP/SFTP) and upload the
+   **contents of `out/`** into `public_html/` — not the `out` folder itself. Keep the directory
+   structure (`about/`, `products/`, `contact/`, `_next/`, `images/`, `models/`, etc.).
+
+4. Show hidden files and make sure `public_html/.htaccess` is uploaded. It:
+   - serves the extensionless Open Graph images with `image/png`,
+   - maps `.glb` to `model/gltf-binary`,
+   - points the 404 error to `404.html`,
+   - caches images and models for one week with stale-while-revalidate.
+
+5. Check `/`, `/about/`, `/products/`, `/contact/`, `/sitemap.xml`, `/robots.txt` and
+   `/llms.txt`. Test the enquiry form: it should open WhatsApp with the message prefilled.
+
+6. If hPanel asks for a custom error page, set it to `404.html`. The `.htaccess` already points
+   404 responses there.
+
+To update the site, rebuild and replace the contents of `public_html/` with the new `out/`.
+Because `NEXT_PUBLIC_SITE_URL` is compiled in, rebuild whenever the production domain changes.
+Nothing needs to keep running on the server; there is no server-side enquiry endpoint.
+
+For a local preview of the exported files: `npx serve out`.
 
 ## Project layout
 
@@ -134,9 +172,11 @@ components/     layout/ (header, footer, transitions, Lenis) · motion/ · home/
                 products/ · contact/ · ui/
 content/        all copy and data (typed)
 lib/            seo, schema (JSON-LD), og, enquiry schema, whatsapp, lenis
+public/         images, GLB model, icons, .htaccess (copied verbatim)
 styles/         tokens, mixins, motion keyframes, globals
 scripts/        render-preforms.mjs, convert-photos.mjs, compress-glb.mjs, render/
 assets/         source files (GLB, hero PNG, photos, OG fonts) — not served
+out/            generated static export, git-ignored — upload this to Hostinger
 ```
 
 The design-tool files (`support.js`, `image-slot.js`, `preform-3d.js`, `screenshots/`,
